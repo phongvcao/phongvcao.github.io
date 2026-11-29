@@ -1511,19 +1511,16 @@ h1 .cursor {
   background: var(--green);
 }
 
-.pl-seg[href] {
-  transition: color 120ms ease;
+.pl-seg {
+  transition: background-color 120ms ease;
 }
 
-/* tmux has no hover: the fill stays put on hover. Only the foreground
-   moves, toward white, so two areas with one background never split into
-   two colours when the pointer crosses them. */
-.pl-seg[href]:hover {
-  color: color-mix(in srgb, var(--seg-fg) 78%, white);
-}
-
-.pl-seg[href]:hover .chip--nvidia {
-  color: color-mix(in srgb, var(--c-nvidia) 78%, white);
+/* The hover lights the area, fill included. The fill moves toward white,
+   so a card that shares the bar colour shows up under the pointer, and
+   the text keeps its own colour instead of washing out. */
+.pl-seg:hover {
+  background-color: color-mix(in srgb, var(--seg-bg) 78%, white);
+  color: var(--seg-fg);
 }
 
 .pl-icon {
