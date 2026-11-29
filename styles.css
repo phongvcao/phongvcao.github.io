@@ -1402,8 +1402,8 @@ h1 .cursor {
 .pl-thin {
   position: absolute;
   top: 0;
-  left: -7px; /* the glyph's centre is the seam */
-  width: 14px;
+  left: -10px; /* fills the 10px notch, point on the seam */
+  width: 10px;
   height: 28px;
   fill: var(--base1);
 }
@@ -1595,21 +1595,17 @@ html[data-theme="light"] .button .gh-white {
 .pl-dir {
   --seg-bg: var(--base02);
   --seg-fg: var(--blue);
-  /* The seam to Nvidia is flat: the two areas share one background, and
-     the thin arrow alone divides them. The left notch still takes the
-     Austin, TX tip. */
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%);
 }
 
 .pl-vcs {
   --seg-bg: var(--base02);
   --seg-fg: var(--c-nvidia);
-  /* Flat left edge: it meets the flat right edge of Senior SWE on the
-     seam, so no notch is left for a hover fill to expose. The right tip
-     still goes into 11+ YOE. */
-  margin-left: 0;
+  /* Interlocking seam again: a 10px left notch takes the Senior SWE tip
+     and a 10px right tip goes into 11+ YOE. The card starts 10px before
+     the seam, so the notch and the thin arrow share that 10px slope. */
+  margin-left: -10px;
   gap: 2px;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
 }
 
 .pl-vim {
