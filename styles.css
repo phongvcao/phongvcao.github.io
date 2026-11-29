@@ -1521,22 +1521,13 @@ h1 .cursor {
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-/* The hover lights the area, fill included. The fill moves toward white,
-   so a card that shares the bar colour shows up under the pointer, and
-   the text keeps its own colour instead of washing out. */
+/* The hover lights the letters: every card steps down toward base03 and its
+   text goes to the bright ink. A pale card (Austin's, the chips, the theme
+   buttons, the green Resume) cannot show brighter letters on its own colour,
+   so the fill moves with them and the contrast holds either way. */
 .pl-seg:hover {
-  background-color: color-mix(in srgb, var(--seg-bg) 78%, white);
-  color: var(--seg-fg);
-}
-
-/* The segments whose ink is light (social row, path) go a step lighter, to
-   white, under the pointer: the letters read as lit even where the fill is
-   already a colour (the green Resume card). The cards whose ink is dark
-   (the date and clock cards, theme buttons, chips) keep it, or white would
-   vanish on their pale fill. */
-.pl-social:hover,
-.pl-dir:hover {
-  color: #fff;
+  background-color: color-mix(in srgb, var(--seg-bg) 25%, var(--base03));
+  color: #fdf6e3;
 }
 
 .pl-icon {
