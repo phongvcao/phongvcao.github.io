@@ -156,7 +156,7 @@ a:hover {
   padding: 12px 16px;
   border: 0;
   border-left: 2px solid var(--vim-orange-light);
-  background: var(--base02);
+  background: var(--base03);
 }
 
 .fired-prompt p {
@@ -1193,7 +1193,7 @@ a.logo-link.tech-word,
   padding: 24px 16px 20px;
   border: 0;
   border-left: 2px solid var(--blue);
-  background: var(--base02);
+  background: var(--base03);
 }
 
 .prompt-link {
