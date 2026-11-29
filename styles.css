@@ -1622,19 +1622,15 @@ html[data-theme="light"] .button .gh-white {
   --seg-fg: var(--base1);
 }
 
-/* Right side: date and clock share base00, email is base1. */
+/* Right side, p10k order: base02, base00, base1. */
 .pl-line:not(.pl-line-social) .pl-right .pl-seg:nth-child(1) {
-  --seg-bg: var(--base00);
-  --seg-fg: var(--base03);
+  --seg-bg: var(--base02);
+  --seg-fg: var(--base1);
 }
 
 .pl-line:not(.pl-line-social) .pl-right .pl-seg:nth-child(2) {
   --seg-bg: var(--base00);
   --seg-fg: var(--base03);
-  /* The date and the clock share the base00 fill. Their divider is a 1px
-     gap of the bar's base03, i.e. the page background. */
-  margin-left: 1px;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .pl-line:not(.pl-line-social) .pl-right .pl-seg:nth-child(3) {
