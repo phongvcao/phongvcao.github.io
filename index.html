@@ -30,7 +30,7 @@
   <meta name="twitter:image" content="https://phongvcao.com/assets/og-image.png">
   <meta name="twitter:image:alt" content="Phong V. Cao — Senior Software Engineer, BMC and OpenBMC firmware">
   <link rel="icon" id="favicon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261129i">
+  <link rel="stylesheet" href="styles.css?v=20261129j">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -593,9 +593,7 @@
       var root = document.documentElement;
       function fitChrome() {
         var bar = document.querySelector(".pl-top");
-        var fired = document.querySelector(".fired-prompt");
         if (bar) root.style.setProperty("--topbar-h", bar.getBoundingClientRect().height + "px");
-        if (fired) root.style.setProperty("--fired-h", fired.getBoundingClientRect().height + "px");
       }
       fitChrome();
       window.addEventListener("resize", fitChrome);
