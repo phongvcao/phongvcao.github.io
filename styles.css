@@ -143,35 +143,18 @@ a:hover {
   flex: 1;
   width: min(var(--page-w), calc(100% - 48px));
   margin: 0 auto;
-  padding: calc(var(--topbar-h) + 12px + var(--fired-h, 60px)) 0 24px;
+  padding: var(--topbar-h) 0 24px;
 }
 
 /* The question, as a prompt already sent: its own bar under the powerline,
    framed like the prompt box at the foot of the page. */
 .fired-prompt {
-  position: fixed;
-  top: calc(var(--topbar-h) + 12px);
-  left: 0;
-  right: 0;
-  z-index: 40;
-  width: min(var(--page-w), calc(100% - 48px));
-  margin: 0 auto;
+  position: static;
+  margin-top: 12px;
   padding: 12px 16px 24px;
   border: 0;
   border-left: 2px solid var(--blue);
   background: var(--base02);
-}
-
-/* The 12px gap under the bar belongs to the fixed chrome: fill it with the
-   page colour so scrolling content cannot show through it. */
-.fired-prompt::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -12px;
-  height: 12px;
-  background: var(--base03);
 }
 
 .fired-prompt p {
@@ -1183,9 +1166,6 @@ a.logo-link.tech-word,
 }
 
 .prompt-stack {
-  position: sticky;
-  bottom: 0;
-  z-index: 100;
   display: flex;
   flex-direction: column;
   margin-top: 24px;
