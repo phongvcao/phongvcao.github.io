@@ -1589,15 +1589,13 @@ html[data-theme="light"] .button .gh-white {
 .pl-vcs {
   --seg-bg: var(--base02);
   --seg-fg: var(--c-nvidia);
-  /* tmuxline separates two areas that share a background with one thin
-     arrow on that background, not with a notch that shows the page
-     colour. The card starts 10px before the Senior SWE tip, so its fill
-     covers the seam and the thin arrow sits inside the card, next to the
-     Senior SWE side; the hover target runs from that arrow to the right
-     arrow into 11+ YOE. */
+  /* Same interlocking shape as every other segment: a left notch that
+     takes the Senior SWE tip, and a right tip into 11+ YOE. The card
+     starts 10px before the Senior SWE tip so the thin arrow sits on the
+     notch, and the hover lifts the fill without squaring the seam off. */
   margin-left: -10px;
   gap: 2px;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
 }
 
 .pl-vim {
