@@ -151,7 +151,7 @@ a:hover {
 .fired-prompt {
   position: static;
   margin-top: 12px;
-  padding: 18px 16px;
+  padding: 8px 16px;
   border: 0;
   border-left: 2px solid var(--blue);
   background: var(--base02);
@@ -1186,7 +1186,7 @@ a.logo-link.tech-word,
   z-index: 100;
   width: min(var(--page-w), calc(100% - 48px));
   margin: 0 auto;
-  padding: 24px 16px 20px;
+  padding: 8px 16px;
   border: 0;
   border-left: 2px solid var(--blue);
   background: var(--base02);
@@ -1715,7 +1715,7 @@ html[data-theme="light"] .button .gh-white {
   }
 
   .prompt-box {
-    padding: 16px 12px;
+    padding: 8px 12px;
   }
 
   .work-item p {
