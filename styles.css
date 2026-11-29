@@ -1720,17 +1720,12 @@ html[data-theme="light"] .button .gh-white {
   }
 
   .fired-prompt {
-    position: static;
     margin-top: 10px;
   }
 
   .mini {
     min-height: 32px;
     padding: 4px 10px;
-  }
-
-  .prompt-stack {
-    position: static;
   }
 
   .prompt-box {
@@ -1909,15 +1904,6 @@ html[data-theme="light"] .button .gh-white {
 @media (max-width: 340px) {
   :root {
     --prompt-h: 111px;
-  }
-}
-
-/* Landscape phones and small tablets are wider than the phone layout but
-   still scroll like a phone: the prompt block stays in the flow instead of
-   riding the bottom of the viewport. */
-@media (max-width: 900px) {
-  .prompt-stack {
-    position: static;
   }
 }
 
