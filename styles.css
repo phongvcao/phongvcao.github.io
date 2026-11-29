@@ -143,16 +143,19 @@ a:hover {
   flex: 1;
   width: min(var(--page-w), calc(100% - 48px));
   margin: 0 auto;
-  padding: var(--topbar-h) 0 24px;
+  padding: calc(var(--topbar-h) + var(--fired-h, 60px)) 0 24px;
 }
 
 /* The question, as a prompt already sent: its own bar under the powerline,
    framed like the prompt box at the foot of the page. */
 .fired-prompt {
-  position: sticky;
+  position: fixed;
   top: var(--topbar-h);
+  left: 0;
+  right: 0;
   z-index: 40;
-  margin-top: 0;
+  width: min(var(--page-w), calc(100% - 48px));
+  margin: 0 auto;
   padding: 12px 16px 24px;
   border: 0;
   border-left: 2px solid var(--blue);
