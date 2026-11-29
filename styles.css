@@ -1203,7 +1203,7 @@ a.logo-link.tech-word,
   align-items: center;
   gap: 10px;
   color: var(--base2);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   text-decoration: none;
 }
 
@@ -1227,7 +1227,7 @@ h1 .cursor {
 .prompt-meta {
   margin: 18px 0 0;
   color: var(--base0);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
