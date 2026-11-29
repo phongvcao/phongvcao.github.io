@@ -143,7 +143,7 @@ a:hover {
   flex: 1;
   width: min(var(--page-w), calc(100% - 48px));
   margin: 0 auto;
-  padding: var(--topbar-h) 0 24px;
+  padding: var(--topbar-h) 0 calc(24px + var(--stack-h, 140px));
 }
 
 /* The question, as a prompt already sent: its own bar under the powerline,
@@ -1166,9 +1166,15 @@ a.logo-link.tech-word,
 }
 
 .prompt-stack {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: min(var(--page-w), calc(100% - 48px));
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  margin-top: 24px;
   padding-top: 20px;
   background: var(--base03);
 }

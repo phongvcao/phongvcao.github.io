@@ -593,7 +593,9 @@
       var root = document.documentElement;
       function fitChrome() {
         var bar = document.querySelector(".pl-top");
+        var stack = document.querySelector(".prompt-stack");
         if (bar) root.style.setProperty("--topbar-h", bar.getBoundingClientRect().height + "px");
+        if (stack) root.style.setProperty("--stack-h", stack.getBoundingClientRect().height + "px");
       }
       fitChrome();
       window.addEventListener("resize", fitChrome);
