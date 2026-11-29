@@ -162,6 +162,18 @@ a:hover {
   background: var(--base02);
 }
 
+/* The 12px gap under the bar belongs to the fixed chrome: fill it with the
+   page colour so scrolling content cannot show through it. */
+.fired-prompt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
+  background: var(--base03);
+}
+
 .fired-prompt p {
   margin: 0;
   color: var(--base1);
