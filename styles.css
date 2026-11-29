@@ -147,11 +147,10 @@ a:hover {
 }
 
 /* The question, as a prompt already sent: its own bar under the powerline,
-   framed like the prompt box at the foot of the page. */
+   framed like the prompt box at the foot of the page. It scrolls with the
+   page; the powerline bar is the only fixed chrome. */
 .fired-prompt {
-  position: sticky;
-  top: var(--topbar-h);
-  z-index: 40;
+  position: static;
   margin-top: 12px;
   padding: 12px 16px;
   border: 0;
