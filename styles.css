@@ -1521,13 +1521,14 @@ h1 .cursor {
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-/* The hover lights the letters: every card steps down toward base03 and its
-   text goes to the bright ink. A pale card (Austin's, the chips, the theme
-   buttons, the green Resume) cannot show brighter letters on its own colour,
-   so the fill moves with them and the contrast holds either way. */
+/* The hover inverts the card away from the page: dark theme lightens it, light
+   theme darkens it, and the letters take the page colour so the contrast holds
+   either way. --base3 is the mirrored top slot (cream in dark theme, near-black
+   ink in light theme), so one rule gives both directions. var(--base03) would
+   give the opposite of both: it always steps toward the page. */
 .pl-seg:hover {
-  background-color: color-mix(in srgb, var(--seg-bg) 25%, var(--base03));
-  color: #fdf6e3;
+  background-color: color-mix(in srgb, var(--seg-bg) 25%, var(--base3));
+  color: var(--base03);
 }
 
 .pl-icon {
