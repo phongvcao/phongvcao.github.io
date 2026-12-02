@@ -1521,52 +1521,38 @@ h1 .cursor {
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-/* The hover is a glow: the whole segment - card, letters, chip and icon - steps
-   up in brightness together, in both themes. Nothing is inverted and nothing is
-   pushed to the wrong end, so a bright badge stays a bright badge and a dark
-   card stays a dark card; the pair keeps its contrast because both move. */
-.pl-seg:hover {
-  background-color: color-mix(in srgb, var(--seg-bg) 25%, #002b36);
-}
-
-.pl-seg:hover,
-.pl-seg:hover * {
+/* The letters brighten in the dark theme, and only there. Under the light theme
+   the letters are already where they should be, so the hover leaves them alone. */
+:root:not([data-theme="light"]) .pl-seg:hover,
+:root:not([data-theme="light"]) .pl-seg:hover * {
   color: #fdf6e3;
 }
 
-/* Cards that are already light in the dark theme keep their own ink and glow
-   instead of going dark: the yellow badge, the pale social cards. Cream on a
-   brightened badge is 1.6:1, which is the failure the previous rule produced. */
-:root:not([data-theme="light"]) .pl-context:hover,
-:root:not([data-theme="light"]) .pl-light:hover,
-:root:not([data-theme="light"]) .pl-social:hover,
-:root:not([data-theme="light"]) .pl-theme-btn.is-active:hover {
-  background-color: color-mix(in srgb, var(--seg-bg) 82%, #fdf6e3);
-}
-
-:root:not([data-theme="light"]) .pl-context:hover,
-:root:not([data-theme="light"]) .pl-context:hover *,
-:root:not([data-theme="light"]) .pl-light:hover,
-:root:not([data-theme="light"]) .pl-light:hover *,
-:root:not([data-theme="light"]) .pl-social:hover,
-:root:not([data-theme="light"]) .pl-social:hover *,
-:root:not([data-theme="light"]) .pl-theme-btn.is-active:hover,
-:root:not([data-theme="light"]) .pl-theme-btn.is-active:hover * {
-  color: var(--seg-fg);
-}
-
-.pl-seg:hover svg,
-.pl-seg:hover svg *:not([fill="none"]) {
+:root:not([data-theme="light"]) .pl-seg:hover svg,
+:root:not([data-theme="light"]) .pl-seg:hover svg *:not([fill="none"]) {
   fill: currentColor;
 }
 
-/* The date chip carries .pl-light but its fill is dark in the dark theme (the
-   position rule gives it base02), so the glow would leave its grey letters at
-   2.9:1. It takes the base treatment instead: dark card, cream letters. */
-:root:not([data-theme="light"]) .pl-line:not(.pl-line-social) .pl-right .pl-seg:nth-child(1):hover,
-:root:not([data-theme="light"]) .pl-line:not(.pl-line-social) .pl-right .pl-seg:nth-child(1):hover * {
-  background-color: color-mix(in srgb, var(--seg-bg) 25%, #002b36);
-  color: #fdf6e3;
+/* A global a:hover{color:var(--base2)} outranks a bare class selector, which is
+   what darkened these letters under the light theme. The segment keeps its own
+   ink here: the light theme's letters are already where they belong. */
+:root[data-theme="light"] .pl-seg:hover {
+  color: var(--seg-fg);
+}
+
+/* The card moves away from the letters that are already there: cream letters
+   take the card dark, dark letters take it light. currentColor is the letters,
+   so this one rule covers both themes and both polarities - the Resume card
+   deepens under cream letters, the Senior SWE card brightens under blue ones.
+   The fallback keeps the segment's own colour on browsers without relative
+   colour syntax. */
+.pl-seg:hover {
+  background-color: color-mix(in srgb, var(--seg-bg) 45%, #002b36);
+  background-color: color-mix(
+    in srgb,
+    var(--seg-bg) 45%,
+    oklch(from currentColor calc(0.99 - 0.87 * clamp(0, (l - 0.8) * 1000, 1)) 0 0)
+  );
 }
 
 .pl-icon {
