@@ -1521,16 +1521,31 @@ h1 .cursor {
   transition: background-color 120ms ease, color 120ms ease;
 }
 
-/* The hover brightens the font, not the card: the letters go to the top of the
-   scale (cream in dark theme, near-black ink in light theme) and the fill steps
-   toward the page colour behind them, so each card keeps a quarter of its own
-   hue and the letters always sit on the opposite end. --base3 is the mirrored
-   top slot, so one rule brightens the letters in dark theme and darkens them in
-   light theme; mixing the letters instead of taking them whole landed on a
-   washed grey that read as the same colour as the card. */
+/* The hover is one move for the whole bar: every mark inside a segment - the
+   text, a brand chip, a Nerd Font glyph, an inline SVG - goes to the top of the
+   scale (cream in dark theme, near-black ink in light theme), and the fill drops
+   back toward the page so the letters carry the contrast. Nothing in the bar
+   keeps its own colour through a hover: Nvidia's green chip and LinkedIn's blue
+   mark are the same cream as their neighbours here. */
+.pl-seg:hover,
+.pl-seg:hover * {
+  color: var(--base3);
+}
+
+.pl-seg:hover svg,
+.pl-seg:hover svg *:not([fill="none"]) {
+  fill: currentColor;
+}
+
+/* The chip's 2px box is dropped on hover: a bordered box inside the arrow's
+   own border reads as two objects, and the segment should light as one field.
+   The chip keeps its padding, so nothing shifts. */
+.pl-seg:hover .chip {
+  border-color: transparent;
+}
+
 .pl-seg:hover {
   background-color: color-mix(in srgb, var(--seg-bg) 25%, var(--base03));
-  color: var(--base3);
 }
 
 /* This button shows the dark theme, so it is dark in both themes. Under the
