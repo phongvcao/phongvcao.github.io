@@ -865,9 +865,9 @@ code {
   color: var(--base3);
 }
 
-/* Company rows use text chips. One size, one shape, one colour per company;
-   the border is the text colour at 35%. The chip text is the headliner
-   size (1.0625rem = 17px) wherever the chip sits. */
+/* The chip's halo is the brand colour, held in --chip-halo so it never fades
+   with the text: on hover the letters go to the theme's ink and the ring stays
+   Nvidia green. */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -879,17 +879,17 @@ code {
   text-transform: none;
   line-height: 1.2;
   padding: 0.15em 0.5em;
-  border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+  border: 2px solid color-mix(in srgb, var(--chip-halo, currentColor) 35%, transparent);
   border-radius: 4px;
   background: transparent;
 }
 
-.chip--nvidia { color: var(--c-nvidia); }
-.chip--google { color: var(--c-google); }
-.chip--tesla { color: var(--c-tesla); }
-.chip--arista { color: var(--c-arista); }
-.chip--hire4real { color: var(--c-hire4real); }
-.chip--school { color: var(--c-school); }
+.chip--nvidia { --chip-halo: var(--c-nvidia); color: var(--c-nvidia); }
+.chip--google { --chip-halo: var(--c-google); color: var(--c-google); }
+.chip--tesla { --chip-halo: var(--c-tesla); color: var(--c-tesla); }
+.chip--arista { --chip-halo: var(--c-arista); color: var(--c-arista); }
+.chip--hire4real { --chip-halo: var(--c-hire4real); color: var(--c-hire4real); }
+.chip--school { --chip-halo: var(--c-school); color: var(--c-school); }
 
 
 /* The old wordmark reads with a half-letter gap between letters. */
@@ -1535,13 +1535,6 @@ h1 .cursor {
 .pl-seg:hover svg,
 .pl-seg:hover svg *:not([fill="none"]) {
   fill: currentColor;
-}
-
-/* The chip's 2px box is dropped on hover: a bordered box inside the arrow's
-   own border reads as two objects, and the segment should light as one field.
-   The chip keeps its padding, so nothing shifts. */
-.pl-seg:hover .chip {
-  border-color: transparent;
 }
 
 .pl-seg:hover {
