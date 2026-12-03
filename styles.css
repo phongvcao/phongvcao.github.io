@@ -1586,6 +1586,27 @@ h1 .cursor {
   color: #fdf6e3;
 }
 
+/* The chip of the theme that is currently on carries .is-active, whose rule is
+   more specific than the pair above: without these it kept --base03 ink, which
+   is near-black in the dark theme, on the dark card. */
+:root .pl-theme-btn[data-theme-set="light"].is-active:hover {
+  background-color: #eee8d5;
+}
+
+:root .pl-theme-btn[data-theme-set="light"].is-active:hover,
+:root .pl-theme-btn[data-theme-set="light"].is-active:hover * {
+  color: #002b36;
+}
+
+:root .pl-theme-btn[data-theme-set="dark"].is-active:hover {
+  background-color: #073642;
+}
+
+:root .pl-theme-btn[data-theme-set="dark"].is-active:hover,
+:root .pl-theme-btn[data-theme-set="dark"].is-active:hover * {
+  color: #fdf6e3;
+}
+
 .pl-icon {
   margin-right: 0.28em;
 }
