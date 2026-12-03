@@ -1564,6 +1564,28 @@ h1 .cursor {
   color: #fdf6e3;
 }
 
+/* The two theme chips preview their own theme, so they ignore the page theme:
+   the light chip stays light with dark letters, the dark chip stays dark with
+   cream letters, whichever theme is on. Otherwise the light chip lifts to
+   near-white and its cream letters disappear into it. */
+:root .pl-theme-btn[data-theme-set="light"]:hover {
+  background-color: #eee8d5;
+}
+
+:root .pl-theme-btn[data-theme-set="light"]:hover,
+:root .pl-theme-btn[data-theme-set="light"]:hover * {
+  color: #002b36;
+}
+
+:root .pl-theme-btn[data-theme-set="dark"]:hover {
+  background-color: #073642;
+}
+
+:root .pl-theme-btn[data-theme-set="dark"]:hover,
+:root .pl-theme-btn[data-theme-set="dark"]:hover * {
+  color: #fdf6e3;
+}
+
 .pl-icon {
   margin-right: 0.28em;
 }
