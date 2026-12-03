@@ -1523,7 +1523,18 @@ h1 .cursor {
 
 /* The letters brighten in the dark theme, and only there. Under the light theme
    the letters are already where they should be, so the hover leaves them alone. */
-/* The letters go cream everywhere, so they always brighten on hover. */
+/* The dark theme lifts every card toward cream; the light theme settles every
+   card toward the page. Letters go cream in both themes, except on the cards
+   that are already pale in the dark theme: cream on a lifted cream card is
+   1.4:1, so those keep the ink they were drawn with. */
+:root:not([data-theme="light"]) .pl-seg:hover {
+  background-color: color-mix(in srgb, var(--seg-bg) 78%, #fdf6e3);
+}
+
+:root[data-theme="light"] .pl-seg:hover {
+  background-color: color-mix(in srgb, var(--seg-bg) 25%, #002b36);
+}
+
 .pl-seg:hover,
 .pl-seg:hover * {
   color: #fdf6e3;
@@ -1534,19 +1545,23 @@ h1 .cursor {
   fill: currentColor;
 }
 
-/* The card follows the theme, not the ink: a dark card in the dark theme lifts
-   toward the light end (it must not sink into the page), and the light theme
-   settles everything down. Cards that are already pale under the dark theme
-   deepen instead, because cream letters need the room. */
-.pl-seg:hover {
-  background-color: color-mix(in srgb, var(--seg-bg) 25%, #002b36);
+:root:not([data-theme="light"]) .pl-context:hover,
+:root:not([data-theme="light"]) .pl-context:hover *,
+:root:not([data-theme="light"]) .pl-light:hover,
+:root:not([data-theme="light"]) .pl-light:hover *,
+:root:not([data-theme="light"]) .pl-social:hover,
+:root:not([data-theme="light"]) .pl-social:hover *,
+:root:not([data-theme="light"]) .pl-theme-btn.is-active:hover,
+:root:not([data-theme="light"]) .pl-theme-btn.is-active:hover * {
+  color: var(--seg-fg);
 }
 
-:root:not([data-theme="light"]) .pl-dir:hover,
-:root:not([data-theme="light"]) .pl-vcs:hover,
-:root:not([data-theme="light"]) .pl-theme-btn[data-theme-set="dark"]:hover,
-:root:not([data-theme="light"]) .pl-line:not(.pl-line-social) .pl-right .pl-seg:nth-child(1):hover {
-  background-color: color-mix(in srgb, var(--seg-bg) 78%, #fdf6e3);
+/* The date chip carries .pl-light but its fill is dark in the dark theme, so it
+   belongs with the cream-ink cards, not the pale ones: on the lifted card its
+   own grey ink reached only 2.6:1. */
+:root:not([data-theme="light"]) .pl-line:not(.pl-line-social) .pl-right .pl-seg:nth-child(1):hover,
+:root:not([data-theme="light"]) .pl-line:not(.pl-line-social) .pl-right .pl-seg:nth-child(1):hover * {
+  color: #fdf6e3;
 }
 
 .pl-icon {
