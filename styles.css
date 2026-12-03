@@ -1531,6 +1531,20 @@ h1 .cursor {
   background-color: color-mix(in srgb, var(--seg-bg) 78%, #fdf6e3);
 }
 
+/* Resume, GitHub and LinkedIn sit darker than the Austin chip, so the same 78%
+   leaves them olive and slate. They take half cream and land next to the Austin
+   chip: GitHub 169,178,174 against Austin's 170,180,176. */
+:root:not([data-theme="light"]) .pl-social:hover {
+  background-color: color-mix(in srgb, var(--seg-bg) 50%, #fdf6e3);
+}
+
+/* The clock chip carries .pl-light but its fill is base01, darker than Austin's,
+   so the same 78% left it a slate grey. Half cream puts it beside the Austin
+   chip too. */
+:root:not([data-theme="light"]) .pl-line:not(.pl-line-social) .pl-right .pl-seg:nth-child(2):hover {
+  background-color: color-mix(in srgb, var(--seg-bg) 50%, #fdf6e3);
+}
+
 :root[data-theme="light"] .pl-seg:hover {
   background-color: color-mix(in srgb, var(--seg-bg) 25%, #002b36);
 }
